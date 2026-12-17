@@ -26,7 +26,7 @@ class RecommendationDecision(models.Model):
     and re-creates the recommendations, a decision already made on the same
     recommendation is kept. "New" means there is no row here.
     """
-    STATUS_CHOICES = [("Accepted", "Accepted"), ("Dismissed", "Dismissed")]
+    STATUS_CHOICES = [("Accepted", "Accepted"), ("Dismissed", "Dismissed"), ("To Review", "To Review")]
 
     title = models.CharField(max_length=200, unique=True)
     status = models.CharField(max_length=10, choices=STATUS_CHOICES)

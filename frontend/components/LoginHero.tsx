@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { setSession } from "@/lib/auth";
+import EmbelLogo from "./EmbelLogo";
 
 const ROLES = ["ceo", "admin", "manager", "employee"] as const;
 type Role = (typeof ROLES)[number];
@@ -80,7 +81,7 @@ function RotatingWord() {
         <span
           key={word}
           aria-hidden={i !== index}
-          className={`word-swap col-start-1 row-start-1 bg-gradient-to-r from-brand via-amber-600 to-amber-700 bg-clip-text text-transparent ${
+          className={`word-swap col-start-1 row-start-1 bg-gradient-to-r from-brand via-orange-500 to-orange-700 bg-clip-text text-transparent ${
             i === index ? "is-active" : ""
           }`}
         >
@@ -223,7 +224,11 @@ export default function LoginHero({ variant }: { variant: Variant }) {
   const isHome = variant === "home";
 
   return (
-    <main className="relative min-h-screen overflow-x-hidden bg-background text-ink flex items-center justify-center p-4 sm:p-6 lg:p-12">
+    <main className="relative min-h-screen overflow-x-hidden bg-background text-ink flex items-center justify-center px-4 pb-8 pt-20 sm:px-6 sm:pb-10 sm:pt-24 lg:p-12 lg:pt-24">
+      {/* Corner Company Symbol */}
+      <div className="absolute top-4 left-4 sm:top-6 sm:left-8 z-20">
+        <EmbelLogo href="/" size="md" />
+      </div>
       {/* Background: faint dot grid and three slowly drifting colour orbs */}
       <div aria-hidden="true" className="hero-grid pointer-events-none fixed inset-0" />
       <div
@@ -232,11 +237,11 @@ export default function LoginHero({ variant }: { variant: Variant }) {
       />
       <div
         aria-hidden="true"
-        className="animate-drift-b pointer-events-none fixed bottom-[4%] right-[10%] h-[28rem] w-[28rem] rounded-full bg-secondary/10 blur-3xl"
+        className="animate-drift-b pointer-events-none fixed bottom-[4%] right-[10%] h-[28rem] w-[28rem] rounded-full bg-orange-400/15 blur-3xl"
       />
       <div
         aria-hidden="true"
-        className="animate-drift-c pointer-events-none fixed left-[42%] top-[48%] h-80 w-80 rounded-full bg-emerald-400/10 blur-3xl"
+        className="animate-drift-c pointer-events-none fixed left-[42%] top-[48%] h-80 w-80 rounded-full bg-orange-300/15 blur-3xl"
       />
 
       <div className="relative z-10 mx-auto grid w-full max-w-6xl grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-12">
@@ -287,8 +292,8 @@ export default function LoginHero({ variant }: { variant: Variant }) {
                     <svg className="h-8 w-full overflow-visible" viewBox="0 0 160 32" fill="none" aria-hidden="true">
                       <defs>
                         <linearGradient id="sparkFill" x1="0" y1="0" x2="0" y2="1">
-                          <stop offset="0%" stopColor="#c99400" stopOpacity="0.28" />
-                          <stop offset="100%" stopColor="#c99400" stopOpacity="0" />
+                          <stop offset="0%" stopColor="#ea580c" stopOpacity="0.28" />
+                          <stop offset="100%" stopColor="#ea580c" stopOpacity="0" />
                         </linearGradient>
                       </defs>
                       <path className="spark-area" d={`${SPARK} L 158 32 L 2 32 Z`} fill="url(#sparkFill)" />
@@ -373,8 +378,8 @@ export default function LoginHero({ variant }: { variant: Variant }) {
             className="spotlight relative w-full max-w-md overflow-hidden rounded-2xl border border-border/80 bg-surface/95 p-6 shadow-raised backdrop-blur-md sm:p-8"
           >
             <div className="text-center">
-              <div className="mb-3 inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-brand via-amber-500 to-amber-600 font-bold text-slate-950 shadow-md shadow-brand/20">
-                <svg className="h-6 w-6 text-slate-950" fill="currentColor" viewBox="0 0 24 24">
+              <div className="mb-3 inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-brand via-orange-500 to-orange-600 font-bold text-white shadow-md shadow-brand/20">
+                <svg className="h-6 w-6 text-white" fill="currentColor" viewBox="0 0 24 24">
                   <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" />
                 </svg>
               </div>
@@ -441,7 +446,7 @@ export default function LoginHero({ variant }: { variant: Variant }) {
                   </>
                 ) : loading ? (
                   <>
-                    <svg className="h-4 w-4 animate-spin text-ink" fill="none" viewBox="0 0 24 24">
+                    <svg className="h-4 w-4 animate-spin text-white" fill="none" viewBox="0 0 24 24">
                       <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
                       <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z" />
                     </svg>

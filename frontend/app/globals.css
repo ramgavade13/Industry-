@@ -5,18 +5,18 @@
   --font-display: "Plus Jakarta Sans Variable", "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
   --font-sans: "Inter Variable", "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 
-  /* Base & Canvas: Pale ivory/mist soft off-white background (never pure #FFFFFF) */
-  --background: #f6f8fb;
+  /* Base & Canvas: Warm white / crisp soft orange-tinted white background */
+  --background: #fffaf5;
   --foreground: #0f172a;
   --surface: #ffffff;
   --surface-raised: #ffffff;
-  --surface-subtle: #f1f4f9;
+  --surface-subtle: #fff4eb;
   --panel: #ffffff;
 
   /* Borders & Dividers */
-  --border: #e2e8f0;
-  --border-subtle: #edf2f7;
-  --border-hover: #cbd5e1;
+  --border: #f3dccb;
+  --border-subtle: #faece0;
+  --border-hover: #f9b884;
 
   /* Text & Typography: Deep ink/navy body, WCAG AA compliant muted text (> 4.5:1) */
   --ink: #0f172a;
@@ -24,19 +24,19 @@
   --muted: #475569;
   --muted-light: #64748b;
 
-  /* Brand: Premium Gold / Amber */
-  --brand: #c99400;
-  --brand-hover: #b48300;
-  --brand-light: #fef9c3;
-  --brand-subtle: #fffbeb;
-  --brand-glow: rgba(201, 148, 0, 0.16);
+  /* Brand: Company Orange & White */
+  --brand: #ea580c;
+  --brand-hover: #c2410c;
+  --brand-light: #ffedd5;
+  --brand-subtle: #fff4eb;
+  --brand-glow: rgba(234, 88, 12, 0.16);
   --accent: var(--brand);
 
-  /* Cool Secondary Accent: Slate / Executive Blue */
-  --secondary: #2563eb;
-  --secondary-hover: #1d4ed8;
-  --secondary-subtle: #eff6ff;
-  --secondary-border: #bfdbfe;
+  /* Secondary Accent: Warm Orange */
+  --secondary: #f97316;
+  --secondary-hover: #ea580c;
+  --secondary-subtle: #fff7ed;
+  --secondary-border: #fed7aa;
 
   /* Status / Risk Distinctions */
   /* Green = low / on track */
@@ -67,10 +67,10 @@
 
   /* Soft Layered Shadows & Subtle Glows */
   --shadow-sm: 0 1px 2px 0 rgba(15, 23, 42, 0.05);
-  --shadow-card: 0 1px 3px 0 rgba(15, 23, 42, 0.04), 0 4px 14px -2px rgba(15, 23, 42, 0.05);
-  --shadow-card-hover: 0 10px 28px -4px rgba(15, 23, 42, 0.08), 0 4px 10px -2px rgba(15, 23, 42, 0.04);
-  --shadow-card-glow: 0 8px 24px -4px rgba(201, 148, 0, 0.15), 0 2px 6px -1px rgba(15, 23, 42, 0.04);
-  --shadow-raised: 0 16px 36px -6px rgba(15, 23, 42, 0.1), 0 4px 12px -2px rgba(15, 23, 42, 0.04);
+  --shadow-card: 0 1px 3px 0 rgba(15, 23, 42, 0.04), 0 4px 14px -2px rgba(234, 88, 12, 0.06);
+  --shadow-card-hover: 0 10px 28px -4px rgba(234, 88, 12, 0.12), 0 4px 10px -2px rgba(15, 23, 42, 0.04);
+  --shadow-card-glow: 0 8px 24px -4px rgba(234, 88, 12, 0.16), 0 2px 6px -1px rgba(15, 23, 42, 0.04);
+  --shadow-raised: 0 16px 36px -6px rgba(234, 88, 12, 0.12), 0 4px 12px -2px rgba(15, 23, 42, 0.05);
 }
 
 @theme inline {
@@ -151,44 +151,44 @@ h1, h2, h3, h4, h5, h6, .font-display {
   background-color: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius-xl);
-  box-shadow: 0 0 0 1px rgba(201, 148, 0, 0.08), var(--shadow-card-glow);
+  box-shadow: 0 0 0 1px rgba(234, 88, 12, 0.08), var(--shadow-card-glow);
   transition: box-shadow 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
 }
 
 .card-glow:hover {
-  border-color: rgba(201, 148, 0, 0.35);
-  box-shadow: 0 0 0 1px rgba(201, 148, 0, 0.16), 0 12px 32px -4px rgba(201, 148, 0, 0.2), var(--shadow-card-hover);
+  border-color: rgba(234, 88, 12, 0.35);
+  box-shadow: 0 0 0 1px rgba(234, 88, 12, 0.16), 0 12px 32px -4px rgba(234, 88, 12, 0.2), var(--shadow-card-hover);
   transform: translateY(-2px);
 }
 
 /* Glass styling: frosted translucent surface with backdrop blur */
 .glass {
-  background-color: rgba(255, 255, 255, 0.82);
+  background-color: rgba(255, 255, 255, 0.86);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(226, 232, 240, 0.85);
+  border: 1px solid rgba(243, 220, 203, 0.9);
 }
 
 .glass-card {
-  background-color: rgba(255, 255, 255, 0.88);
+  background-color: rgba(255, 255, 255, 0.92);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
-  border: 1px solid rgba(226, 232, 240, 0.9);
+  border: 1px solid rgba(243, 220, 203, 0.92);
   border-radius: var(--radius-xl);
   box-shadow: var(--shadow-card);
   transition: all 0.25s ease;
 }
 
 .glass-card:hover {
-  border-color: rgba(201, 148, 0, 0.32);
-  box-shadow: 0 12px 30px -4px rgba(15, 23, 42, 0.08), 0 0 16px -2px rgba(201, 148, 0, 0.14);
+  border-color: rgba(234, 88, 12, 0.35);
+  box-shadow: 0 12px 30px -4px rgba(234, 88, 12, 0.12), 0 0 16px -2px rgba(234, 88, 12, 0.16);
   transform: translateY(-2px);
 }
 
 /* Button & Badge Utilities */
 .btn-brand {
   background-color: var(--brand);
-  color: #0f172a;
+  color: #ffffff;
   font-weight: 600;
   border-radius: var(--radius-md);
   padding: 0.625rem 1.25rem;
@@ -197,7 +197,7 @@ h1, h2, h3, h4, h5, h6, .font-display {
 
 .btn-brand:hover {
   background-color: var(--brand-hover);
-  box-shadow: 0 4px 12px rgba(201, 148, 0, 0.25);
+  box-shadow: 0 4px 12px rgba(234, 88, 12, 0.28);
 }
 
 .badge-low {
@@ -436,7 +436,7 @@ h1, h2, h3, h4, h5, h6, .font-display {
   pointer-events: none;
   background: radial-gradient(
     220px circle at var(--glow-x, 50%) var(--glow-y, 50%),
-    rgba(201, 148, 0, 0.16),
+    rgba(234, 88, 12, 0.16),
     transparent 70%
   );
   transition: opacity 0.25s ease;
@@ -461,7 +461,7 @@ h1, h2, h3, h4, h5, h6, .font-display {
   pointer-events: none;
   background: radial-gradient(
     320px circle at var(--mx, 50%) var(--my, 50%),
-    rgba(201, 148, 0, 0.12),
+    rgba(234, 88, 12, 0.12),
     transparent 70%
   );
   transition: opacity 0.3s ease;
@@ -632,7 +632,7 @@ button:focus-visible,
 
 .skeleton {
   border-radius: var(--radius-md);
-  background: linear-gradient(90deg, var(--surface-subtle) 25%, #e6ebf3 50%, var(--surface-subtle) 75%);
+  background: linear-gradient(90deg, var(--surface-subtle) 25%, #ffe6d2 50%, var(--surface-subtle) 75%);
   background-size: 200% 100%;
   animation: skeleton-shimmer 1.6s linear infinite;
 }

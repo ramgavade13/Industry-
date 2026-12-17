@@ -50,24 +50,40 @@ export default function RecommendationsList({
               }`
             : "";
 
-        // Dismissed: a short, dimmed card with an Undo button.
+        // Dismissed: a short, dimmed card with actions to move to To Review, Accept, or Undo.
         if (rec.status === "Dismissed") {
           return (
             <div
               key={rec.id}
-              className="card rounded-xl px-6 py-4 bg-surface-subtle/80 border border-border opacity-75 flex items-center justify-between gap-4 shadow-sm"
+              className="card rounded-xl px-6 py-4 bg-surface-subtle/80 border border-border opacity-85 flex flex-wrap items-center justify-between gap-4 shadow-sm"
             >
               <div>
                 <div className="text-sm font-semibold text-muted line-through">{rec.title}</div>
                 <div className="text-xs text-muted/80 mt-0.5">{decidedLine}</div>
               </div>
-              <button
-                disabled={busy}
-                onClick={() => decide(rec.id, "New")}
-                className="shrink-0 text-xs font-semibold text-brand hover:text-brand-hover hover:underline transition-colors disabled:opacity-50"
-              >
-                {busy ? "Saving…" : "Undo"}
-              </button>
+              <div className="flex shrink-0 items-center gap-2">
+                <button
+                  disabled={busy}
+                  onClick={() => decide(rec.id, "Accepted")}
+                  className="text-xs rounded-lg border border-border bg-surface text-ink font-semibold px-3 py-1.5 hover:bg-brand hover:text-white hover:border-brand transition-colors disabled:opacity-50"
+                >
+                  Accept
+                </button>
+                <button
+                  disabled={busy}
+                  onClick={() => decide(rec.id, "To Review")}
+                  className="text-xs rounded-lg border border-brand/35 bg-brand-subtle text-brand font-semibold px-3 py-1.5 hover:bg-brand hover:text-white transition-colors disabled:opacity-50"
+                >
+                  {busy ? "Saving…" : "To Review"}
+                </button>
+                <button
+                  disabled={busy}
+                  onClick={() => decide(rec.id, "New")}
+                  className="text-xs font-semibold text-muted hover:text-ink hover:underline px-2 py-1.5 transition-colors disabled:opacity-50"
+                >
+                  Undo
+                </button>
+              </div>
             </div>
           );
         }
@@ -78,7 +94,9 @@ export default function RecommendationsList({
             className={`card rounded-2xl px-6 py-6 transition-all bg-surface border shadow-card hover:shadow-card-hover ${
               rec.status === "Accepted"
                 ? "border-emerald-500/40 bg-gradient-to-r from-success-subtle/30 via-surface to-surface"
-                : "border-border"
+                : rec.status === "To Review"
+                  ? "border-brand/40 bg-gradient-to-r from-brand-subtle/35 via-surface to-surface"
+                  : "border-border"
             }`}
           >
             <div className="flex items-start justify-between gap-4">
@@ -87,6 +105,11 @@ export default function RecommendationsList({
                 {rec.status === "Accepted" && (
                   <span className="text-[10px] font-bold px-2.5 py-1 rounded-full border bg-success-subtle text-success border-success-border">
                     ACCEPTED
+                  </span>
+                )}
+                {rec.status === "To Review" && (
+                  <span className="text-[10px] font-bold px-2.5 py-1 rounded-full border bg-brand-subtle text-brand border-brand/30">
+                    TO REVIEW
                   </span>
                 )}
                 <span
@@ -118,14 +141,21 @@ export default function RecommendationsList({
               </div>
             </div>
 
-            {rec.status === "New" ? (
-              <div className="mt-6 flex gap-3 pt-3 border-t border-border/70">
+            <div className="mt-6 flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-border/70">
+              <div className="flex flex-wrap gap-3">
                 <button
-                  disabled={busy}
+                  disabled={busy || rec.status === "Accepted"}
                   onClick={() => decide(rec.id, "Accepted")}
                   className="btn-brand text-xs font-semibold px-4 py-2 rounded-xl shadow-sm transition-all disabled:opacity-50"
                 >
-                  {busy ? "Saving…" : "Accept"}
+                  {busy ? "Saving…" : rec.status === "Accepted" ? "Accepted" : "Accept"}
+                </button>
+                <button
+                  disabled={busy || rec.status === "To Review"}
+                  onClick={() => decide(rec.id, "To Review")}
+                  className="text-xs rounded-xl border border-brand/40 bg-brand-subtle text-brand font-semibold px-4 py-2 hover:bg-brand hover:text-white transition-colors shadow-sm disabled:opacity-50"
+                >
+                  {rec.status === "To Review" ? "In To Review" : "To Review"}
                 </button>
                 <button
                   disabled={busy}
@@ -135,18 +165,19 @@ export default function RecommendationsList({
                   Dismiss
                 </button>
               </div>
-            ) : (
-              <div className="mt-5 flex items-center justify-between gap-4 pt-3 border-t border-border/70">
-                <div className="text-xs text-muted font-medium">{decidedLine}</div>
-                <button
-                  disabled={busy}
-                  onClick={() => decide(rec.id, "New")}
-                  className="text-xs font-semibold text-brand hover:text-brand-hover hover:underline transition-colors disabled:opacity-50"
-                >
-                  {busy ? "Saving…" : "Undo"}
-                </button>
-              </div>
-            )}
+              {rec.status !== "New" && (
+                <div className="flex items-center gap-3">
+                  <span className="text-xs text-muted font-medium">{decidedLine}</span>
+                  <button
+                    disabled={busy}
+                    onClick={() => decide(rec.id, "New")}
+                    className="text-xs font-semibold text-brand hover:text-brand-hover hover:underline transition-colors disabled:opacity-50"
+                  >
+                    Undo
+                  </button>
+                </div>
+              )}
+            </div>
           </div>
         );
       })}

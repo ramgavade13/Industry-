@@ -17,7 +17,7 @@ def _decisions():
 
 class RecommendationListView(ListAPIView):
     """
-    AI Recommendations endpoint, with the decision (New / Accepted / Dismissed) on each.
+    AI Recommendations endpoint, with the decision (New / To Review / Accepted / Dismissed) on each.
     Secured strictly for Executive (CEO) and Administrator access.
     """
     permission_classes = [CEO_ADMIN]
@@ -31,12 +31,12 @@ class RecommendationListView(ListAPIView):
 
 
 class DecisionInputSerializer(serializers.Serializer):
-    status = serializers.ChoiceField(choices=["New", "Accepted", "Dismissed"])
+    status = serializers.ChoiceField(choices=["New", "Accepted", "Dismissed", "To Review"])
 
 
 class RecommendationDecisionView(APIView):
     """
-    PATCH /api/recommendations/<id>/  with {"status": "Accepted" | "Dismissed" | "New"}
+    PATCH /api/recommendations/<id>/  with {"status": "Accepted" | "Dismissed" | "To Review" | "New"}
     "New" undoes an earlier decision. Executives and Administrators only.
     """
     permission_classes = [CEO_ADMIN]

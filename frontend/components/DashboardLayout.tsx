@@ -6,6 +6,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 import { clearSession, getRole } from "@/lib/auth";
 import PageTransition from "./PageTransition";
+import EmbelLogo from "./EmbelLogo";
 
 export type Role = "ceo" | "admin" | "manager" | "employee";
 
@@ -210,23 +211,16 @@ export default function DashboardLayout({
   const sidebarContent = (
     <div className="flex flex-col h-full bg-surface">
       {/* Brand Logo Block */}
-      <div className="px-5 py-5 border-b border-border flex items-center justify-between">
-        <Link href={`/dashboard/${activeRole}`} className="flex items-center gap-3 group">
-          <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-brand via-amber-500 to-amber-600 flex items-center justify-center text-slate-950 font-bold shadow-md shadow-brand/20 group-hover:scale-105 transition-transform">
-            <svg className="w-5 h-5 text-slate-950" fill="currentColor" viewBox="0 0 24 24">
-              <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" />
-            </svg>
-          </div>
-          <div>
-            <div className="flex items-center gap-1.5">
-              <span className="font-display font-bold text-base text-ink tracking-tight">Industry</span>
-              <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
-            </div>
-            <div className="text-[11px] text-muted font-medium tracking-tight">
+      <div className="px-4 py-4 border-b border-border bg-gradient-to-r from-brand-subtle/70 to-surface flex items-center justify-between gap-2">
+        <div className="flex flex-col gap-1.5 min-w-0">
+          <EmbelLogo href={`/dashboard/${activeRole}`} size="sm" />
+          <div className="flex items-center gap-1.5 px-1">
+            <span className="h-1.5 w-1.5 rounded-full bg-brand" />
+            <span className="text-[11px] text-muted font-medium tracking-tight truncate">
               AI Decision Agent
-            </div>
+            </span>
           </div>
-        </Link>
+        </div>
         <button
           onClick={() => setMobileOpen(false)}
           className="md:hidden p-1.5 rounded-lg text-muted hover:text-ink hover:bg-surface-subtle"
@@ -277,7 +271,7 @@ export default function DashboardLayout({
       <div className="p-3 border-t border-border">
         <div className="p-3 rounded-xl bg-surface-subtle border border-border flex flex-col gap-2.5 shadow-sm">
           <div className="flex items-center gap-2.5">
-            <div className="w-9 h-9 rounded-full bg-gradient-to-tr from-brand to-amber-500 text-slate-950 font-bold text-xs flex items-center justify-center shrink-0 shadow-sm shadow-brand/20">
+            <div className="w-9 h-9 rounded-full bg-gradient-to-tr from-brand to-orange-500 text-white font-bold text-xs flex items-center justify-center shrink-0 shadow-sm shadow-brand/20">
               {ROLE_INITIALS[activeRole] || "US"}
             </div>
             <div className="min-w-0 flex-1">
@@ -340,7 +334,7 @@ export default function DashboardLayout({
 
       {/* Main Content Area */}
       <div className="flex-1 flex flex-col min-w-0">
-        <header className="sticky top-0 z-20 px-4 sm:px-8 py-4 sm:py-5 border-b border-border bg-surface/90 backdrop-blur-md flex items-center justify-between gap-4 shadow-sm">
+        <header className="sticky top-0 z-20 px-4 sm:px-8 py-4 sm:py-5 border-b border-border border-t-[3px] border-t-brand bg-surface/95 backdrop-blur-md flex items-center justify-between gap-4 shadow-sm">
           <div className="flex items-center gap-3 min-w-0">
             <button
               onClick={() => setMobileOpen(true)}
@@ -360,6 +354,9 @@ export default function DashboardLayout({
           </div>
 
           <div className="shrink-0 flex items-center gap-2">
+            <div className="md:hidden">
+              <EmbelLogo href={`/dashboard/${activeRole}`} size="sm" />
+            </div>
             <div className="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-xl border border-border bg-surface shadow-sm text-xs font-medium text-muted">
               <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
               <span>

@@ -1,4 +1,4 @@
-export type DecisionStatus = "New" | "Accepted" | "Dismissed";
+export type DecisionStatus = "New" | "Accepted" | "Dismissed" | "To Review";
 
 export type RecommendationRow = {
   id: string;

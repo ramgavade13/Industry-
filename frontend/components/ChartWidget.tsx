@@ -17,8 +17,8 @@ type Series = { key: string; label: string; color: string };
 
 function normalizeChartColor(color: string): string {
   const map: Record<string, string> = {
-    "#C9A227": "#C99400", // Gold / amber brand accent
-    "#DDB646": "#D97706",
+    "#C9A227": "#EA580C", // Orange brand accent
+    "#DDB646": "#F97316",
     "#3FA77C": "#16A34A", // Low / on track green
     "#5FB985": "#15803D",
     "#6C9BD2": "#2563EB", // Executive blue

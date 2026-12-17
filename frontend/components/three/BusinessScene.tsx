@@ -23,7 +23,7 @@ export default function BusinessScene() {
 
     // ---- scene / camera / renderer ----
     const scene = new THREE.Scene();
-    scene.fog = new THREE.FogExp2(0xf6f8fb, 0.025);
+    scene.fog = new THREE.FogExp2(0xfffaf5, 0.025);
 
     const camera = new THREE.PerspectiveCamera(55, w() / h(), 0.1, 100);
     camera.position.set(0, 1.5, 14);
@@ -39,7 +39,7 @@ export default function BusinessScene() {
     const sun = new THREE.DirectionalLight(0xffffff, 0.9);
     sun.position.set(5, 10, 7);
     scene.add(sun);
-    const goldLight = new THREE.PointLight(0xd97706, 50, 40);
+    const goldLight = new THREE.PointLight(0xf97316, 50, 40);
     goldLight.position.set(6, 4, 4);
     scene.add(goldLight);
 
@@ -57,8 +57,8 @@ export default function BusinessScene() {
     const barMats: THREE.MeshStandardMaterial[] = [];
     const bars = targets.map((_, i) => {
       const mat = new THREE.MeshStandardMaterial({
-        color: 0x3b82f6,
-        emissive: 0x1d4ed8,
+        color: 0xf97316,
+        emissive: 0xea580c,
         emissiveIntensity: 0.25,
         metalness: 0.3,
         roughness: 0.4,
@@ -78,8 +78,8 @@ export default function BusinessScene() {
     );
     const lineGeo = new THREE.TubeGeometry(curve, 120, 0.05, 8, false);
     const lineMat = new THREE.MeshStandardMaterial({
-      color: 0xd97706,
-      emissive: 0xd97706,
+      color: 0xc2410c,
+      emissive: 0xea580c,
       emissiveIntensity: 0.8,
     });
     chart.add(new THREE.Mesh(lineGeo, lineMat));
@@ -88,7 +88,7 @@ export default function BusinessScene() {
     // ---- wireframe globe ----
     const globeGeo = new THREE.IcosahedronGeometry(2.4, 1);
     const globeMat = new THREE.MeshBasicMaterial({
-      color: 0x93c5fd,
+      color: 0xfdba74,
       wireframe: true,
       transparent: true,
       opacity: 0.3,
@@ -109,7 +109,7 @@ export default function BusinessScene() {
     pGeo.setAttribute("position", new THREE.BufferAttribute(pos, 3));
     const pMat = new THREE.PointsMaterial({
       size: 0.06,
-      color: 0x94a3b8,
+      color: 0xfb923c,
       transparent: true,
       opacity: 0.4,
       depthWrite: false,
@@ -119,7 +119,7 @@ export default function BusinessScene() {
     scene.add(particles);
 
     // ---- floor grid ----
-    const grid = new THREE.GridHelper(60, 60, 0xcfdbe8, 0xe2e8f0);
+    const grid = new THREE.GridHelper(60, 60, 0xfed7aa, 0xffedd5);
     grid.position.y = -3.5;
     const gridMat = grid.material as THREE.Material;
     gridMat.transparent = true;
@@ -204,7 +204,7 @@ export default function BusinessScene() {
       className="pointer-events-none fixed inset-0 z-0"
       style={{
         background:
-          "radial-gradient(ellipse at 75% 45%, #eef3f9 0%, #f6f8fb 60%, #edf1f7 100%)",
+          "radial-gradient(ellipse at 75% 45%, #fff7ed 0%, #fffaf5 60%, #ffefe0 100%)",
       }}
     >
       <div ref={mountRef} className="h-full w-full" />

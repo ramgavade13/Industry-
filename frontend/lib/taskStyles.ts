@@ -10,7 +10,7 @@ export const statusColor: Record<string, string> = {
 
 export const priorityColor: Record<string, string> = {
   High: "text-[#D65F5F]",
-  Medium: "text-[#C9A227]",
+  Medium: "text-brand",
   Low: "text-[#8B93A7]",
 };
 
